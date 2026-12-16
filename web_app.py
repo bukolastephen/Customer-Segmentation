@@ -5,11 +5,11 @@ import time
 
 
 #  Loading model
-scaler= joblib.load('model/scale.pkl')
-model= joblib.load('model/kmeans.pkl')
+scaler= joblib.load(r'model\scaler.pkl')
+model= joblib.load(r'model/k_means.pkl')
 
-le1= joblib.load('model/le1.pkl')
-le2= joblib.load('model/le2.pkl')
+le1= joblib.load(r'model/le1.pkl')
+le2= joblib.load(r'model/le2.pkl')
 
 st.title('Customer Segmentation App')
 st.subheader('Enter Customer Data')
@@ -51,13 +51,13 @@ df['Marital_Status']= le2.transform(df['Marital_Status'])
 #  Scaling
 df_scaled= scaler.transform(df)
 
-st.write(df_scaled)
+
 
 # Prediction
 
 with st.spinner("Analyzing customer..."):
   time.sleep(10)
-  while True:
+  if True:
     cluster= model.predict(df_scaled)[0]
     if cluster == 0:
       st.success('customer among those that are the youngest, most are married and single with graduation educational status, phd holders are not in this category,they rank last in amount spent and number of purchases, they tend to visit the web a lot and they do no take campaigns')
